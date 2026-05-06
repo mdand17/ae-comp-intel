@@ -1,12 +1,13 @@
 
 # AE Competitive Intelligence Agent
 
-A Python-based workflow that collects marketing analytics and CPG industry news, analyzes signals using Anthropic Claude, and generates a structured weekly competitive intelligence briefing in HTML.
-This project demonstrates how LLMs can be used to turn unstructured market signals into actionable, executive-ready insights.
+A Python-based workflow that collects marketing analytics and CPG industry news, analyzes signals using Anthropic Claude, and generates structured intelligence outputs for business teams.
+This project demonstrates how LLMs can turn unstructured market signals into decision-ready insights and commercial opportunities.
 
 
-## What it does
-
+## What this project does
+This system has two layers:
+1. Weekly Competitive Intelligence Workflow 
 - Collects articles from RSS feeds and NewsAPI
 - Filters articles for marketing analytics, MMM, retail media, CPG, and competitor keywords
 - Stores article signals in a local SQLite database
@@ -14,8 +15,31 @@ This project demonstrates how LLMs can be used to turn unstructured market signa
 - Produces a weekly styled HTML competitive intelligence briefing
 - Tracks which signals have already been featured to avoid repeat reporting
 
+2. Monthly Commercial Opportunities Workflow (Extension)
 
-## Tech used
+Builds on the same dataset to convert signals into actionable business opportunities intended for leadership and sales teams.
+- Pulls high-priority signals from the database
+- Uses Claude to identify Cross-sell opportunities, Upsell opportunities, Client-relevant commercial angles
+- Structures output into Month in Brief summary, At-a-Glance opportunity table, Detailed opportunity cards
+---
+
+
+### Why this matters
+
+This extends the system from **insight generation → commercial activation**, helping:
+
+- Client engagement teams prepare for conversations
+- Sales teams identify timely opportunities
+- Leadership align messaging with market signals
+
+
+### How to run
+
+```bash
+python monthly_opportunities.py
+
+
+## Tech stack
 
 - Python
 - SQLite
@@ -66,29 +90,31 @@ Do NOT commit your `.env` file to GitHub.
 ## How to run
 
 Run the full weekly workflow:
-
-```bash
 python run_agent.py --weekly
-```
+
+Run monthly opportunities:
+python run_agent.py --monthly
+
 This runs the scripts in order:
 1. setup_database.py` creates the local SQLite database if it does not already exist.
 2. ingest.py` collects articles from RSS feeds and NewsAPI.
 3. analyze.py` uses Claude to classify, score, and summarize competitive intelligence signals.
 4. generate_report.py` creates the final HTML briefing.
 ---
-Run individual steps
-python run_agent.py --setup  
-python run_agent.py --ingest  
-python run_agent.py --analyze  
+Optional steps:
+python run_agent.py --setup
+python run_agent.py --ingest
+python run_agent.py --analyze
 python run_agent.py --report
 ---
 
 
 ## Output
 
-Reports are saved in the /output folder:
+Weekly:
 output/competitive_intel_report_YYYY_MM_DD.html
-Open the file in a browser to view the briefing.
+Monthly:
+output/monthly_opportunities_YYYY_MM.html
 
 
 ## Security notes
@@ -102,6 +128,11 @@ output/
 *.html  
 pycache/  
 *.pyc
+
+Do not commit:
+.env
+competitive_intel.db
+output/
 
 
 ## Current limitations
@@ -134,6 +165,15 @@ This tool automates the first draft of that briefing.
 ## Why this project matters
 
 Competitive intelligence is often manual, inconsistent, and time-consuming. This project demonstrates the ability to combine Python, APIs, RSS feeds, local data storage, LLM-based analysis, and HTML report generation into a useful and repeatable business workflow.
+
+Transforms:
+Signal → Insight → Action
+
+Supports:
+- Client conversations
+- Sales opportunity identification
+- Leadership decision-making
+
 
 
 ## License
